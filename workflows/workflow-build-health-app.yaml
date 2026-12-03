@@ -2,15 +2,24 @@ id: 430b08ae-e2bc-4c92-9453-33bab820533a
 name: build-health-app
 description: >
   Software-factory build loop for the health-app macro tracker.
-  Accepts a build task, runs headless opencode against the health-app repo
-  via the cli-agent behavior, then commits and pushes the result.
+  Accepts a build task (manually or from a GitHub webhook issue payload),
+  runs headless opencode against the health-app repo via cli-agent, then
+  commits and pushes the result.
 tags: {}
 inputs:
   properties:
     task:
       type: string
-      description: Build task / prompt sent to headless opencode.
-      minLength: 1
+      description: Build task / prompt sent to headless opencode. Optional when triggered via webhook — falls back to issue title + body.
+      default: ''
+    issue_title:
+      type: string
+      description: GitHub issue title from webhook payload.
+      default: ''
+    issue_body:
+      type: string
+      description: GitHub issue body from webhook payload.
+      default: ''
     repoPath:
       type: string
       description: Filesystem path to the health-app checkout.
@@ -23,8 +32,7 @@ inputs:
       type: string
       description: Branch to commit and push to.
       default: main
-  required:
-    - task
+  required: []
 jobs:
   - name: build
     description: Invoke headless opencode to implement the task in health-app.
@@ -39,7 +47,7 @@ jobs:
             provider: opencode
             model: '${{ inputs.model }}'
             cwd: '${{ inputs.repoPath }}'
-            prompt: '${{ inputs.task }}'
+            prompt: '${{ inputs.task != "" ? inputs.task : (inputs.issue_title + ": " + inputs.issue_body) }}'
         dependsOn: []
         weight: 0
         allowFailure: false
@@ -55,7 +63,7 @@ jobs:
           modelIdOrName: workshop-git
           methodName: commit
           inputs:
-            message: 'workshop: ${{ inputs.task }}'
+            message: 'workshop: ${{ inputs.task != "" ? inputs.task : (inputs.issue_title + ": " + inputs.issue_body) }}'
             addAll: true
             repoPath: '${{ inputs.repoPath }}'
         dependsOn: []
