@@ -1,0 +1,90 @@
+id: 430b08ae-e2bc-4c92-9453-33bab820533a
+name: build-health-app
+description: >
+  Software-factory build loop for the health-app macro tracker.
+  Accepts a build task, runs headless opencode against the health-app repo
+  via the cli-agent behavior, then commits and pushes the result.
+tags: {}
+inputs:
+  properties:
+    task:
+      type: string
+      description: Build task / prompt sent to headless opencode.
+      minLength: 1
+    repoPath:
+      type: string
+      description: Filesystem path to the health-app checkout.
+      default: /Users/evansnowden/personal/health-app
+    model:
+      type: string
+      description: Opencode model to use (overrides global default).
+      default: opencode/nemotron-3.5-super-vl-free
+    branch:
+      type: string
+      description: Branch to commit and push to.
+      default: main
+  required:
+    - task
+jobs:
+  - name: build
+    description: Invoke headless opencode to implement the task in health-app.
+    steps:
+      - name: invoke
+        description: Run opencode with the build task against health-app.
+        task:
+          type: model_method
+          modelIdOrName: workshop-builder
+          methodName: invoke
+          inputs:
+            provider: opencode
+            model: '${{ inputs.model }}'
+            cwd: '${{ inputs.repoPath }}'
+            prompt: '${{ inputs.task }}'
+        dependsOn: []
+        weight: 0
+        allowFailure: false
+    dependsOn: []
+    weight: 0
+  - name: commit
+    description: Stage and commit the changes opencode made to health-app.
+    steps:
+      - name: commit
+        description: Commit all changed files with a descriptive message.
+        task:
+          type: model_method
+          modelIdOrName: workshop-git
+          methodName: commit
+          inputs:
+            message: 'workshop: ${{ inputs.task }}'
+            addAll: true
+            repoPath: '${{ inputs.repoPath }}'
+        dependsOn: []
+        weight: 0
+        allowFailure: false
+    dependsOn:
+      - job: build
+        condition:
+          type: succeeded
+    weight: 0
+  - name: push
+    description: Push the committed branch to the remote.
+    steps:
+      - name: push
+        description: Push to origin.
+        task:
+          type: model_method
+          modelIdOrName: workshop-git
+          methodName: push
+          inputs:
+            branch: '${{ inputs.branch }}'
+            setUpstream: true
+            repoPath: '${{ inputs.repoPath }}'
+        dependsOn: []
+        weight: 0
+        allowFailure: false
+    dependsOn:
+      - job: commit
+        condition:
+          type: succeeded
+    weight: 0
+version: 1

@@ -5,3 +5,6 @@ tools:
   - opencode
 defaultVault: default
 gitignoreManaged: true
+trustedCollectives:
+  - swamp
+  - mgreten

@@ -1,0 +1,13 @@
+type: '@mgreten/cli-agent'
+typeVersion: 2026.10.30.1
+id: c07cfd4c-3911-404d-8429-13dd99cb7982
+name: workshop-builder
+version: 1
+tags: {}
+globalArguments:
+  defaultProvider: opencode
+  defaultModel: opencode/nemotron-3.5-super-vl-free
+  defaultToolProfile: actor
+  sandboxMode: auto
+  sandboxNetwork: allow
+methods: {}

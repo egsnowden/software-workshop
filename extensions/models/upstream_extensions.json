@@ -1,0 +1,40 @@
+{
+  "@swamp/git": {
+    "version": "2026.10.23.1",
+    "pulledAt": "2026-12-03T02:19:53.953Z",
+    "files": [
+      ".swamp/pulled-extensions/@swamp/git/files/LICENSE.txt",
+      ".swamp/pulled-extensions/@swamp/git/files/README.md",
+      ".swamp/pulled-extensions/@swamp/git/manifest.yaml",
+      ".swamp/pulled-extensions/@swamp/git/models/_lib/checks.ts",
+      ".swamp/pulled-extensions/@swamp/git/models/_lib/operations.ts",
+      ".swamp/pulled-extensions/@swamp/git/models/_lib/paths.ts",
+      ".swamp/pulled-extensions/@swamp/git/models/_lib/runner.ts",
+      ".swamp/pulled-extensions/@swamp/git/models/_lib/schemas.ts",
+      ".swamp/pulled-extensions/@swamp/git/models/_lib/tracing.ts",
+      ".swamp/pulled-extensions/@swamp/git/models/_lib/types.ts",
+      ".swamp/pulled-extensions/@swamp/git/models/git.ts"
+    ],
+    "checksum": "fd44d5ec6409fc61f8e97d113274a62dcee4624c787eedcbbb436ea485e0b530",
+    "filesChecksum": "53ae4f9901996f0a9c8b3078c935929970ef01f76e80d835659f96ba019787ef",
+    "serverUrl": "https://swamp-club.com",
+    "publishedChannel": "stable"
+  },
+  "@mgreten/cli-agent": {
+    "version": "2026.10.30.1",
+    "pulledAt": "2026-12-03T02:19:55.326Z",
+    "files": [
+      ".swamp/pulled-extensions/@mgreten/cli-agent/files/LICENSE.txt",
+      ".swamp/pulled-extensions/@mgreten/cli-agent/files/README.md",
+      ".swamp/pulled-extensions/@mgreten/cli-agent/files/cli_agent.sandbox.sb",
+      ".swamp/pulled-extensions/@mgreten/cli-agent/files/cli_agent.sandbox.strict.sb",
+      ".swamp/pulled-extensions/@mgreten/cli-agent/manifest.yaml",
+      ".swamp/pulled-extensions/@mgreten/cli-agent/models/cli_agent.ts",
+      ".swamp/pulled-extensions/@mgreten/cli-agent/models/cli_agent_orb.ts"
+    ],
+    "checksum": "0565ced59caae179ed0d37dd270f76ac7116baa5ae0994775f6f7fbfb6055a43",
+    "filesChecksum": "8e6773014ac2434bd84ee1021c799b65fa5a4fa84ec575d5a685df4bd2d0ae2f",
+    "serverUrl": "https://swamp-club.com",
+    "publishedChannel": "stable"
+  }
+}

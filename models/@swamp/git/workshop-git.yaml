@@ -1,0 +1,10 @@
+type: '@swamp/git'
+typeVersion: 2026.10.23.1
+id: 79976226-3fa4-4ac2-814d-d814b4d700f4
+name: workshop-git
+version: 1
+tags: {}
+globalArguments:
+  repoPath: /Users/evansnowden/personal/health-app
+  remote: origin
+methods: {}
